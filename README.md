@@ -23,28 +23,31 @@
 
 ### Table A.2　模型 API 定價（OpenRouter 公開牌價，USD／1M tokens）
 
-| 模型（本文代號） | OpenRouter ID | 輸入（USD／1M） | 輸出（USD／1M） | context（約） |
-|---|---|---|---|---|
-| deepseek-v4-flash | deepseek/deepseek-v4-flash | 0.090 | 0.180 | 1.05M |
-| deepseek-v4.1-flash | deepseek/deepseek-v4.1-flash | 0.051 | 0.567 | 1.05M |
-| deepseek-v4-pro | deepseek/deepseek-v4-pro | 0.833 | 1.539 | 1.05M |
-| glm-5.2 | z-ai/glm-5.2 | 0.007 | 6.800 | 1.05M |
-| glm-5.3 | z-ai/glm-5.3 | 0.070 | 1.400 | 1.05M |
-| glm-5.3-flash | z-ai/glm-5.3-flash | 0.036 | 0.081 | 1.05M |
-| qwen3.8-flash | qwen/qwen3.8-flash | 0.150 | 0.470 | 1.0M |
-| grok-4.7 | x-ai/grok-4.7 | 2.000 | 6.000 | 0.5M |
-| minimax-m3 | minimax/minimax-m3 | 0.300 | 1.200 | 1.05M |
-| minimax-m3.1-flash | minimax/minimax-m3.1-flash | 0.150 | 0.600 | 1.05M |
-| mimo-v2.6-flash | xiaomi/mimo-v2.6-flash | 0.140 | 0.280 | 1.05M |
-| mimo-v2.6-pro | xiaomi/mimo-v2.6-pro | 0.435 | 0.870 | 1.05M |
-| gpt-5.6-luna | openai/gpt-5.6-luna | 0.200 | 1.200 | 1.05M |
-| gpt-6-luna | openai/gpt-6-luna | 0.100 | 0.500 | 1.05M |
-| claude-haiku-5-5 | anthropic/claude-haiku-5.5（≤100K 檔）³ | 0.100 | 0.500 | 1.0M |
-| longcat-2.5-preview-free | —（未列於 OpenRouter 公開清單） | — | — | — |
-| omen-alpha | —（封測／代理別名，未列於公開清單） | — | — | — |
-| space-bunny | —（provider 別名，未列於公開清單） | — | — | — |
+| 模型（本文代號） | OpenRouter ID | 輸入價 | 輸出價 | context | 讀取日期 |
+|---|---|---|---|---|---|
+| deepseek-v4-flash | deepseek/deepseek-v4-flash | 0.090 | 0.180 | 1.05M | 2026-12-31 |
+| deepseek-v4.1-flash | deepseek/deepseek-v4.1-flash | 0.050 | 0.240 | 1.05M | 2026-12-31 |
+| deepseek-v4-pro | deepseek/deepseek-v4-pro | 1.300 | 2.600 | 1.05M | 2026-12-31 |
+| glm-5.2 | z-ai/glm-5.2 | 0.065 | 5.200 | 1.05M | 2026-12-31 |
+| glm-5.3 | z-ai/glm-5.3 | 0.077 | 1.554 | 1.05M | 2026-12-31 |
+| glm-5.3-flash | z-ai/glm-5.3-flash | 0.075 | 0.250 | 1.05M | 2026-12-31 |
+| qwen3.8-flash | qwen/qwen3.8-flash | 0.150 | 0.470 | 1.0M | 2026-12-31 |
+| grok-4.7 | x-ai/grok-4.7 | 2.000 | 6.000 | 0.5M | 2026-12-31 |
+| minimax-m3 | minimax/minimax-m3 | 0.300 | 1.200 | 1.05M | 2026-12-31 |
+| minimax-m3.1-flash | minimax/minimax-m3.1-flash | 0.150 | 0.600 | 1.05M | 2026-12-31 |
+| mimo-v2.6-flash | xiaomi/mimo-v2.6-flash | 0.140 | 0.280 | 1.05M | 2026-12-31 |
+| mimo-v2.6-pro | xiaomi/mimo-v2.6-pro | 0.435 | 0.870 | 1.05M | 2026-12-31 |
+| gpt-5.6-luna | openai/gpt-5.6-luna | 0.200 | 1.200 | 1.05M | 2026-12-31 |
+| gpt-6-luna | openai/gpt-6-luna | 0.100 | 0.500 | 1.05M | 2026-12-31 |
+| claude-haiku-5-5 | anthropic/claude-haiku-5.5 ³ | 0.100 | 0.500 | 1.0M | 2026-12-31 |
+| longcat-2.5-preview-free | —（未列於 OpenRouter 公開清單） | — | — | — | 2026-12-31 |
+| omen-alpha | —（封測／代理別名，未列清單） | — | — | — | 2026-12-31 |
+| space-bunny | —（provider 別名，未列清單） | — | — | — | 2026-12-31 |
+| claude-sonnet-4-6 ⁸ | anthropic/claude-sonnet-4.6 | 3.000 | 15.000 | 1.0M | 2026-12-31 |
+| gemini-3.8-flash-medium ⁸ | google/gemini-3.8-flash | 0.825 | 4.125 | 1.05M | 2026-12-31 |
+| gemini-4-hydrogen-medium ⁸ | google/gemini-4-hydrogen | 1.500 | 7.500 | 1.05M | 2026-12-31 |
 
-註：價格為論文寫作期間（2026 年 11 月）之 OpenRouter 公開牌價，僅供樣本「平價」定位之參考，非實驗成本之精算；「—」表示該模型未列於公開清單（封測或代理別名）。³ claude-haiku-5-5 之輸入／輸出價格以 ≤100K 檔次為準。
+註：本表為 OpenRouter 公開牌價（查核來源：https://openrouter.ai/api/v1/models），各列「讀取日期」為實際查核日。2026-12-31 重新查核後更新 5 個模型：deepseek-v4.1-flash（輸出 0.567→0.240）、deepseek-v4-pro（0.833／1.539→1.300／2.600）、glm-5.2（0.007／6.800→0.065／5.200）、glm-5.3（0.070／1.400→0.077／1.554）、glm-5.3-flash（0.036／0.081→0.075／0.250）。價格僅供樣本「平價」定位之參考，非實驗成本之精算；「—」表示該模型未列於公開清單（封測或代理別名）；輸入價／輸出價之單位為 USD／每百萬 tokens；context 為模型表列上限之約值（1.05M 表 1,048,576）。³ claude-haiku-5-5 之輸入／輸出價格以 ≤100K 檔次為準。⁸ 為 v10 免費層補充批之 3 個 API 對照端點（無 system role、prompt 約 11k）：claude-sonnet-4-6 與 gemini-4-hydrogen-medium 之牌價超過平價門檻（輸入 ≤ $2.00、輸出 ≤ $7.00），故不計入正文之 18 個平價模型，列價僅供對照，實驗時以免費層施測。3 個快思端點（gemini-decision-1、gpt-6-luna-decision、jev-1.14）與 2 個未登入網頁產品（ChatGPT、Gemini）非 API 牌價，未列本表。部分模型另有長上下文級距或分時段價（grok-4.7 ≥200K、gpt-5.6-luna 與 gpt-6-luna ≥272K、claude-haiku-5.5 >100K、minimax-m3.1-flash 分時段價），本表列標準級距價。
 
 ### Table A.3　模型使用量排名（OpenRouter 週 tokens 榜）
 
