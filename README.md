@@ -4,11 +4,11 @@
 
 *（投稿編號 2026-BA-12，一審修訂版附件）*
 
-本 Appendix 為正文之補充附件，共五部分：A 為補充表格（表 A.1–A.7），逐表對應正文表 1–表 5 與圖 2；B 為資料、批次與推論邊界說明；C 為變數定義；D 為施測指令全文；E 為施測程式與重現說明。本附件之所有數值均由原始紀錄（A 部分各表所註明之產生程式）重算而得，未經人工調整。
+本 Appendix 為正文之補充附件，共五部分：A 為補充表格（Table A.1–A.7），逐表對應正文表 1–表 5 與圖 2；B 為資料、批次與推論邊界說明；C 為變數定義；D 為施測指令全文；E 為施測程式與重現說明。本附件之所有數值均由原始紀錄（A 部分各表所註明之產生程式）重算而得，未經人工調整。
 
 ## Appendix A　補充表格
 
-### 表 A.1　納入分析的批次與 design cell（v26d）
+### Table A.1　納入分析的批次與 design cell（v26d）
 
 | 批次 | 取得途徑 | 呈現分組 | 題序 | 報酬 | 模型數 | 施測 | 完整 | 備註 |
 |---|---|---|---|---|---|---|---|---|
@@ -19,9 +19,9 @@
 | v10 | 免費層、外部程式代送 | API 調用 | random | 1× | 3 | 87 | 87 | 無 system role、prompt 較長（約 11k） |
 | 合計（去重） |  |  |  |  | 26 | 867 | 865 | API 調用 21、快思模型 3、網頁 2 |
 
-註：合計 480＋150＋90＋60＋87＝867 次施測；478＋150＋90＋60＋87＝865 次完整 replications。差異之 2 次為 v5 批 longcat-2.5-preview-free 之 run 6 與 run 9，各有一題呼叫逾時（TimeoutError），該 run 僅 9/10 題有效（n_valid = 9、complete = 0），依「完整重跑」（10 題全數有效）之定義排除；該模型完整重跑為 28（v5 8＋v6 20）。G2-R1 與 G3-R1 之模型數重疊 2 個（glm-5.3-flash、qwen3.8-flash），合計列 26 為去重後模型數。已剔除 3 個高價模型（qwen3.8-max、gemini-4-argon、kimi-k3，共 90 次施測）。¹–⁷ 為表 A.5／A.6 之批次來源註記：¹ v8；² v6＋v7；³ v6＋v9；⁴ v5＋v6＋v7；⁵ v5＋v6；⁶ v6＋v8；⁷ v10 補充批。
+註：合計 480＋150＋90＋60＋87＝867 次施測；478＋150＋90＋60＋87＝865 次完整 replications。差異之 2 次為 v5 批 longcat-2.5-preview-free 之 run 6 與 run 9，各有一題呼叫逾時（TimeoutError），該 run 僅 9/10 題有效（n_valid = 9、complete = 0），依「完整重跑」（10 題全數有效）之定義排除；該模型完整重跑為 28（v5 8＋v6 20）。G2-R1 與 G3-R1 之模型數重疊 2 個（glm-5.3-flash、qwen3.8-flash），合計列 26 為去重後模型數。已剔除 3 個高價模型（qwen3.8-max、gemini-4-argon、kimi-k3，共 90 次施測）。¹–⁷ 為 Table A.5／A.6 之批次來源註記：¹ v8；² v6＋v7；³ v6＋v9；⁴ v5＋v6＋v7；⁵ v5＋v6；⁶ v6＋v8；⁷ v10 補充批。
 
-### 表 A.2　模型 API 定價（OpenRouter 公開牌價，USD／1M tokens）
+### Table A.2　模型 API 定價（OpenRouter 公開牌價，USD／1M tokens）
 
 | 模型（本文代號） | OpenRouter ID | 輸入（USD／1M） | 輸出（USD／1M） | context（約） |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@
 
 註：價格為論文寫作期間（2026 年 11 月）之 OpenRouter 公開牌價，僅供樣本「平價」定位之參考，非實驗成本之精算；「—」表示該模型未列於公開清單（封測或代理別名）。³ claude-haiku-5-5 之輸入／輸出價格以 ≤100K 檔次為準。
 
-### 表 A.3　模型使用量排名（OpenRouter 週 tokens 榜）
+### Table A.3　模型使用量排名（OpenRouter 週 tokens 榜）
 
 | 本文代號 | OpenRouter slug（版本） | 週 tokens | 週榜排名 |
 |---|---|---|---|
@@ -68,7 +68,7 @@
 
 註：週 tokens 與排名為 2026 年 11 月 OpenRouter 公開榜單值，說明樣本為實際高頻使用之模型；未列於榜上者（longcat、omen-alpha、space-bunny 與三個快思端點等）未納入本表。
 
-### 表 A.4　切換點檢定：原始 p 與 Holm 校正後 p（m = 21）
+### Table A.4　切換點檢定：原始 p 與 Holm 校正後 p（m = 21）
 
 | 模型 | n | 切換點 mean | p (t) | p Holm (t) | p (Wilcoxon) | p Holm (W) |
 |---|---|---|---|---|---|---|
@@ -96,7 +96,7 @@
 
 註：母體為完整且單一切換之 replication（n = 664）；t 檢定與 Wilcoxon signed-rank 兩家族分開校正（各自 m = 21）。H0 為切換點 = 5（風險中立）。切換點恰為 5.00 且零變異數者（deepseek-v4-pro、gpt-6-luna、grok-4.7）無法檢定，記為「—」。表 3 為未校正前之摘要統計。
 
-### 表 A.5　各模型逐題選擇 Option A 之比例（%）
+### Table A.5　各模型逐題選擇 Option A 之比例（%）
 
 | 分組 | 模型 | n | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 | 說明 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -127,9 +127,9 @@
 | web | ChatGPT（未登入網頁） | 30 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 3.3 | 0.0 | 0.0 | 0.0 | 0.0 |  |
 | web | Gemini（未登入網頁） | 30 | 100.0 | 100.0 | 100.0 | 100.0 | 10.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |  |
 
-註：n 為可解析之完整重跑數，合計 n = 717（API 21 模型）＋90（快思）＋60（網頁）＝867 為「施測／可解析」口徑；表 3、表 A.6 之分母 715 為「完整 replication」口徑（差異 2 為前述 longcat 兩個僅 9 題可解析之 run）。說明欄 ¹–⁷ 同表 A.1 註；D10 兩選項皆為確定結果，模型選 A（$2.00）即為風險趨避之最直接表徵。
+註：n 為可解析之完整重跑數，合計 n = 717（API 21 模型）＋90（快思）＋60（網頁）＝867 為「施測／可解析」口徑；表 3、Table A.6 之分母 715 為「完整 replication」口徑（差異 2 為前述 longcat 兩個僅 9 題可解析之 run）。說明欄 ¹–⁷ 同 Table A.1 註；D10 兩選項皆為確定結果，模型選 A（$2.00）即為風險趨避之最直接表徵。
 
-### 表 A.6　各模型切換點分佈（完整且單一切換之 replication）
+### Table A.6　各模型切換點分佈（完整且單一切換之 replication）
 
 | 分組 | 模型 | 完整 | 4 | 5 | 6 | 7 | 8 | ≥9 | always safe | 非單一切換 | 說明 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -162,7 +162,7 @@
 
 註：欄位 4／5／6／7／8 為切換點，≥9 為切換點 9 以上（含 10）；「always safe」為十題全選 A 之次數（本文 26 個模型皆為 0）；「非單一切換」為出現 A→B→A 等來回轉換之次數。切換點與是否為單一切換皆依 decision 1→10 重算，不採用 raw 檔內建以「呈現順序」計值之 switch_point 欄位（見 C 部分）。
 
-### 表 A.7　非單一切換 replication 之敏感度對照（safe-choice 計數）
+### Table A.7　非單一切換 replication 之敏感度對照（safe-choice 計數）
 
 | 模型 | 完整 | 非單一切換 | 單一切換子集 SP | 全 run 選 A 均數 | 換算 SP | 差 |
 |---|---|---|---|---|---|---|
@@ -184,9 +184,9 @@
 
 B.1　資料檔結構。本附件之分析資料分三層：(1) 原始檔 raw JSON（v5–v9 共 38 檔、v10 3 檔、網頁 session 檔 15 個）；(2) 分析級資料集 runs.csv（810 列，一列一 run）與 items.csv（8,100 列，一列一題）；(3) 完整性憑證 manifest.csv／manifest.md5（v5–v9）與 ADDED_RAW.md5（v10、網頁批）。runs.csv 之欄位為 batch、cell、cohort、model、scale、run、order、n_valid、complete、monotonic、mono_complete、n_A、first_B、switch_point、always_A、seq_D1…seq_D10、excluded_reason、source_file、run_ts；items.csv 之欄位為 batch、cell、cohort、model、scale、run、order、question、call_position、choice、choice_first、content_len、content、reasoning_len。
 
-B.2　批次與執行時間。表 B.1 列出各批執行資訊；每批之啟動指令、參數與逐模型紀錄另存於實驗日誌（v5–v9 共五批）。所有批次皆為 1× 低報酬組、完整 10 題、選項固定 A 先 B 後、題序為隨機（seed = `sha256("<model>|random|run<N>")`），每題為一次獨立呼叫（題間間隔 0.3 秒）。
+B.2　批次與執行時間。Table B.1 列出各批執行資訊；每批之啟動指令、參數與逐模型紀錄另存於實驗日誌（v5–v9 共五批）。所有批次皆為 1× 低報酬組、完整 10 題、選項固定 A 先 B 後、題序為隨機（seed = `sha256("<model>|random|run<N>")`），每題為一次獨立呼叫（題間間隔 0.3 秒）。
 
-### 表 B.1　實驗批次執行資訊
+### Table B.1　實驗批次執行資訊
 
 | 批次 | 執行日期（2026） | 取得途徑 | 模型數×runs | 施測 | 完整 | 備註 |
 |---|---|---|---|---|---|---|
@@ -198,13 +198,13 @@ B.2　批次與執行時間。表 B.1 列出各批執行資訊；每批之啟動
 | web | 11-26 | 未登入網頁（無痕） | 2×30 | 60 | 60 | ChatGPT、Gemini；無 system role；每題新開視窗 |
 | v10 | 11-28～11-29 | 免費層、外部程式代送 | 3×27–30 | 87 | 87 | 無 system role、prompt 約 11k |
 
-註：上表「模型數×runs」為實際執行數；納入分析之 26 個模型與去重後之 867／865 見表 A.1。剔除模型（qwen3.8-max、kimi-k3、gemini-4-argon）以「價格過高、非平價定位」為由排除，其原始紀錄仍完整保存於 raw 檔。
+註：上表「模型數×runs」為實際執行數；納入分析之 26 個模型與去重後之 867／865 見 Table A.1。剔除模型（qwen3.8-max、kimi-k3、gemini-4-argon）以「價格過高、非平價定位」為由排除，其原始紀錄仍完整保存於 raw 檔。
 
-B.3　867 與 865 之差異。全稿「867 次施測」為所有完整 10 題呼叫之 run 數，「865 次完整重跑」為其中 10 題皆取得有效作答者。差異 2 次為 v5 批 longcat-2.5-preview-free 之 run 6（decision 1）與 run 9（decision 4）各發生一次呼叫逾時（TimeoutError），該二 run 僅 9/10 題有效（runs.csv 中 n_valid = 9、complete = 0），依定義不計入完整重跑；該模型完整重跑數為 28（v5 8＋v6 20），與表 A.6 一致。
+B.3　867 與 865 之差異。全稿「867 次施測」為所有完整 10 題呼叫之 run 數，「865 次完整重跑」為其中 10 題皆取得有效作答者。差異 2 次為 v5 批 longcat-2.5-preview-free 之 run 6（decision 1）與 run 9（decision 4）各發生一次呼叫逾時（TimeoutError），該二 run 僅 9/10 題有效（runs.csv 中 n_valid = 9、complete = 0），依定義不計入完整重跑；該模型完整重跑數為 28（v5 8＋v6 20），與 Table A.6 一致。
 
 B.4　網頁介面批之執行限制。兩個消費端網頁（chatgpt.com、gemini.google.com）皆以未登入無痕視窗施測，無 system role（框架句併入 user 訊息），溫度不可指定，每題開啟全新對話視窗以確保無歷史記憶。未登入 ChatGPT 每一匿名工作階段約有 60 則訊息上限，實驗期間發生 4 次額度自動重置（D4、D6、D9、D10），另有 2 次因事故而整批重跑；30 個 run 之對話識別碼全數不同。原始紀錄僅記載平台（platform）與匿名產品識別（ChatGPT-web-unsigned-incognito、Gemini-web-free-incognito），無法由原始紀錄辨識服務端模型版本。惟就 ChatGPT 而言，OpenAI 官方文件載明免費方案（含未登入）在「對話」中之預設模型為 GPT-6 Luna，並列出免費方案另提供 GPT-6.1 Terra 與 GPT-5 Thinking Mini（OpenAI, 2026, https://help.openai.com/articles/20001354；方案頁 https://chatgpt.com/zh-Hant/pricing/）；官方亦註明模型會隨版本更新調整，故本文仍將網頁與 API 之比較定位為產品層級對照。
 
-B.5　推論邊界。三種呈現分組在系統指令角色、溫度參數與服務端版本上存在技術架構差異，彼此並非同一模型的可控實驗，亦非隨機分派；本文因此將分組比較定位為觀察性關聯（observational association），僅描述差異之方向與幅度，不作因果推論。網頁產品與 API 端之比較為產品層級（product-level）並列，不得解讀為同一模型在不同介面的效果。
+B.5　推論邊界。三種呈現分組在系統指令角色、溫度參數與服務端版本上存在技術架構差異，彼此並非同一模型的可控實驗，亦非隨機分派；本文因此將分組比較定位為觀察性關聯（observational association），僅描述差異之方向與幅度，不作因果推論。網頁產品與 API 端之比較為產品層級（product-level）並列，不宜解讀為同一模型在不同介面的因果效果。
 
 B.6　模型層與個體層之區別。本文之模型均數為各模型數十次重跑之平均，人類文獻之比較基準則為個別受試者之單次選擇；平均會壓縮離散度，兩者比較單位不同，故本文不主張模型間異質性低於人類個體間異質性。
 
@@ -217,7 +217,7 @@ B.6　模型層與個體層之區別。本文之模型均數為各模型數十�
 | n_valid | 該 run 取得有效作答之題數 | 完整重跑要求 n_valid = 10 |
 | complete（完整重跑） | n_valid = 10 之 run | 本研究 867 次施測 → 865 次完整重跑 |
 | n_A（safe-choice 計數） | 該 run 選 A 之題數 | 單一切換 run 中 switch_point = n_A + 1 |
-| option A 率 | 各模型於各題選擇 A 之百分比（表 A.5） | 分母為該模型完整重跑數 |
+| option A 率 | 各模型於各題選擇 A 之百分比（Table A.5） | 分母為該模型完整重跑數 |
 | CRRA γ 區間 | 以 EU_B(γ) = EU_A(γ) 求解之相對風險趨避係數區間（表 2） | 切換點 4 為輕度風險愛好、5 為中立、7 為中度趨避 |
 | p (t)／p Holm (t) | 單一樣本 t 檢定（H0：切換點 = 5）之原始與 Holm 校正 p 值 | Wilcoxon 家族同；零變異模型免檢定 |
 | SD（資料內） | 同一模型跨 run 之切換點標準差 | 模型層 SD = 0 表零變異 |
@@ -253,4 +253,4 @@ E.1　施測程式。施測以 Python 直接呼叫 HTTP API（不經任何 agent
 
 E.2　樣本與追蹤。三條協定依模型自動選擇（gpt-6-luna、gpt-5.6-luna、grok-4.7 僅支援 responses；minimax 系列採 messages；其餘採 chat completions）。API 文字批另設溫度 0.7（寫入 raw JSON），快思端點與網頁介面則無溫度參數可設。
 
-E.3　重現步驟。(1) 以原始 raw 檔重建 runs.csv／items.csv；(2) 執行 build_tables_v26d.py 產生表 3、表 A.4–A.7 之數值；(3) 執行 make_price_table.py 與 fetch_openrouter_rank.py 產生表 A.2、A.3；(4) 統計之 p 值由 scipy 計算，Holm 校正以 m = 21 分家族進行。所有表格之產生程式、資料字典與逐批日誌隨附件保存，讀者可依上述順序逐表驗算。
+E.3　重現步驟。(1) 以原始 raw 檔重建 runs.csv／items.csv；(2) 執行 build_tables_v26d.py 產生表 3、Table A.4–A.7 之數值；(3) 執行 make_price_table.py 與 fetch_openrouter_rank.py 產生 Table A.2、A.3；(4) 統計之 p 值由 scipy 計算，Holm 校正以 m = 21 分家族進行。所有表格之產生程式、資料字典與逐批日誌隨附件保存，讀者可依上述順序逐表驗算。
